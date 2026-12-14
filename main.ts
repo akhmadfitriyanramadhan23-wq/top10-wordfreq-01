@@ -42,6 +42,7 @@ let K1 = new Uint32Array(cap); // first 6 letters, 5 bits each
 let K2 = new Uint32Array(cap); // letters 7-12, 5 bits each
 let LN = new Uint32Array(cap); // word length
 let OF = new Uint32Array(cap); // offset of first occurrence
+let CT = new Uint32Array(cap); // count (0 = empty slot)
 let HS = new Uint32Array(cap); // suffix hash, only for length > 12
 let occ = new Uint32Array(cap); // occupied slot indices
 let nocc = 0;
@@ -75,7 +76,6 @@ for (let i = 0; i <= n; i++) {
     else if (len < 12) k2 = (k2 << 5) | x;
     else if (len < 24) h = (Math.imul(h, 31) + x) | 0;
     else {
-      // 25th letter: jump natively to the end of this long word instead
       // 25th letter: jump natively to the end of this long word instead
       // of scanning thousands of letters in JS, and finish the hash from
       // sampled letters (deterministic for a given word; the full byte
